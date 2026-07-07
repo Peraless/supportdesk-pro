@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SupportDesk Pro, dashboard profesional para soporte, tickets y SLA.">
+  <meta name="theme-color" content="#0f172a">
+  <title>SupportDesk Pro — Ticket Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span>SD</span><strong>SupportDesk</strong></div>
+    <nav>
+      <a class="active" href="#overview">Overview</a>
+      <a href="#tickets">Tickets</a>
+      <a href="#agents">Agentes</a>
+      <a href="#sla">SLA</a>
+    </nav>
+    <div class="sidebar-card">
+      <small>SLA general</small>
+      <strong id="slaScore">94%</strong>
+      <p>Objetivo mensual</p>
+    </div>
+  </aside>
+
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">OPERACIONES DE SOPORTE</p>
+        <h1>Prioriza tickets, cuida SLA y mantén al equipo alineado.</h1>
+      </div>
+      <button id="addTicketBtn">+ Nuevo ticket</button>
+    </header>
+
+    <section class="metrics" id="overview">
+      <article><span id="openTickets">0</span><p>Tickets abiertos</p></article>
+      <article><span id="criticalTickets">0</span><p>Prioridad crítica</p></article>
+      <article><span id="avgResponse">0m</span><p>Respuesta media</p></article>
+      <article><span id="resolvedToday">0</span><p>Resueltos hoy</p></article>
+    </section>
+
+    <section class="workspace">
+      <article class="panel tickets-panel" id="tickets">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">BANDEJA</p>
+            <h2>Tickets activos</h2>
+          </div>
+          <div class="filters">
+            <button class="filter active" data-filter="all">Todos</button>
+            <button class="filter" data-filter="critical">Críticos</button>
+            <button class="filter" data-filter="billing">Billing</button>
+          </div>
+        </div>
+        <div class="ticket-list" id="ticketList"></div>
+      </article>
+
+      <aside class="side-panels">
+        <article class="panel" id="agents">
+          <p class="eyebrow">AGENTES</p>
+          <h2>Capacidad</h2>
+          <div id="agentsList"></div>
+        </article>
+
+        <article class="panel" id="sla">
+          <p class="eyebrow">SLA</p>
+          <h2>Riesgo por cola</h2>
+          <div class="risk-chart" id="riskChart"></div>
+        </article>
+      </aside>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
